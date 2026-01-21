@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import CircularText from './CircularText';
 
 export default function HeroSection() {
   return (
@@ -11,7 +12,7 @@ export default function HeroSection() {
               Build Faster with Our <span className="text-blue-600">React Template</span>
             </h1>
             <p className="text-lg md:text-xl text-gray-600 mb-8 leading-relaxed">
-              A standard website structure with Header, Footer, and Main content. 
+              A standard website structure with Header, Footer, and Main content.
               Optimized for mobile-first, built with Next.js and Tailwind CSS.
             </p>
             <div className="flex flex-col sm:flex-row justify-center md:justify-start gap-4">
@@ -27,43 +28,32 @@ export default function HeroSection() {
           {/* Right Image */}
           <div className="w-full md:w-1/2 flex justify-center">
             <div className="relative w-full max-w-[640px]">
-              <Image 
-                src="/hero/image_1.jpg" 
-                alt="Hero Image" 
-                width={640} 
+              <Image
+                src="/hero/image_1.jpg"
+                alt="Hero Image"
+                width={640}
                 height={427}
                 className="rounded-xl shadow-2xl w-full h-auto object-cover"
                 priority
               />
-              
-              {/* Rotating Text Badge Container - Positioned by percentage */}
+
+              {/* Rotating Text Badge - Positioned by percentage */}
               {/* see: Responsive Rotating Badge Implementation */}
-              <div 
-                className="absolute flex items-center justify-center pointer-events-none"
-                style={{ 
+              <div
+                className="absolute"
+                style={{
                   left: '18%',      /* 115/640 ≈ 18% */
                   bottom: '12.6%',  /* 54/427 ≈ 12.6% */
                   width: '20%',     /* Scale relative to container width */
-                  aspectRatio: '1/1',
                   transform: 'translate(-50%, 50%)',
                   zIndex: 10
                 }}
               >
-                {/* Rotating Element */}
-                <div className="w-full h-full animate-[spin_10s_linear_infinite]">
-                  <svg viewBox="0 0 100 100" className="w-full h-full p-2">
-                    <path
-                      id="textPath"
-                      d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0"
-                      fill="transparent"
-                    />
-                    <text className="text-[13px] font-bold uppercase tracking-widest fill-black">
-                      <textPath href="#textPath" startOffset="0%">
-                        • React Template • Next.js • Tailwind
-                      </textPath>
-                    </text>
-                  </svg>
-                </div>
+                <CircularText
+                  text="React • Next • Tailwind • "
+                  onHover="speedUp"
+                  spinDuration={26}
+                />
               </div>
 
             </div>
