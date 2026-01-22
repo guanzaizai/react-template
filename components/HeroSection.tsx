@@ -3,7 +3,7 @@ import CircularText from './CircularText';
 
 export default function HeroSection() {
   return (
-    <section className="relative bg-gray-50 overflow-hidden">
+    <section id="hero" className="relative bg-gray-50 overflow-hidden">
       <div className="container mx-auto px-4 py-12 md:py-24">
         <div className="flex flex-col md:flex-row items-center gap-12">
           {/* Left Content */}

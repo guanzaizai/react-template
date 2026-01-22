@@ -1,6 +1,6 @@
 export default function FeaturesSection() {
   return (
-    <section className="py-20">
+    <section id="features" className="py-20">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
           <h2 className="text-3xl font-bold text-gray-900 mb-4">Key Features</h2>
@@ -8,7 +8,7 @@ export default function FeaturesSection() {
             Everything you need to build a modern, responsive website structure.
           </p>
         </div>
-        
+
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {/* Feature 1 */}
           <div className="p-6 border border-gray-100 rounded-xl shadow-sm hover:shadow-md transition-shadow">
